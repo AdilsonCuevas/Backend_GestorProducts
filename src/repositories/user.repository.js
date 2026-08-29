@@ -1,7 +1,7 @@
 const AppDataSource = require('../config/database');
 const User = require('../entities/User');
 
-class UserRepository {
+class userRepository {
     getRepository() {
         return AppDataSource.getRepository(User);
     }

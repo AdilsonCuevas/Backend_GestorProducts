@@ -3,6 +3,7 @@ import cors from 'cors';
 
 const authRoutes = require('./routes/auth.routes');
 const productsRoutes = require('./routes/products.routes');
+const productRoutes = require('./routes/product.routes');
 
 const errorMiddleware = require('./middlewares/error.middleware');
 
@@ -23,6 +24,7 @@ app.get('/', (req, res) => {
 
 //rutas definidas
 app.use('/api/auth', authRoutes);
+app.use('/api/auth/producto', productRoutes);
 app.use('/api/public', productsRoutes);
 
 //control de errores
