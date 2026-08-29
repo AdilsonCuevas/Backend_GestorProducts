@@ -9,8 +9,14 @@
     "start": "node src/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nodejs",
+    "express",
+    "typeorm",
+    "mysql",
+    "jwt"
+  ],
+  "author": "Adilson Cuevas",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -18,7 +24,9 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.0"
+    "mysql2": "^3.24.2",
+    "pg": "^8.23.0",
+    "typeorm": "^1.1.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

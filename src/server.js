@@ -1,13 +1,15 @@
 import dotenv from 'dotenv';
-import app from './app.js'
-
-dotenv.config();
-
-const PORT = process.env.PORT || 300;
+const app = require('./app');
+const AppDataSource = require('./config/database');
+const env = require('./config/env');
 
 const startServer = async () => {
     try {
-        app.listen(PORT, () => {
+         await AppDataSource.initialize();
+
+        console.log('✅ Conexión con MySQL establecida');
+
+        app.listen(env.port, () => {
             console.log(`🚀 Servidor ejecutándose en http://localhost:${PORT}`);
         })
     } catch (error) {

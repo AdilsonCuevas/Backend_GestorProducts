@@ -1,6 +1,11 @@
 import express from 'express';
 import cors from 'cors';
 
+const authRoutes = require('./routes/auth.routes');
+const productsRoutes = require('./routes/products.routes');
+
+const errorMiddleware = require('./middlewares/error.middleware');
+
 const app = express();
 
 //middlewares globales
@@ -15,6 +20,13 @@ app.get('/', (req, res) => {
         message: 'API principal funcionando'
     });
 });
+
+//rutas definidas
+app.use('/api/auth', authRoutes);
+app.use('/api/public', productsRoutes);
+
+//control de errores
+app.use(errorMiddleware);
 
 
 //manejo de rutas inexistentes
