@@ -57,7 +57,7 @@ const Product = new EntitySchema({
                 nullable: false,
                 onDelete: 'RESTRICT'
             }
-        }
+    }
 
 });
 

@@ -85,6 +85,21 @@ class productController{
             next(error);
         }
     }
+
+    async finAll(req, res, next) {
+        try {
+
+            const products = await productService.findAll();
+
+            return res.status(200).json({
+                success: true,
+                message: products
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
 }
 
 module.exports = new productController();

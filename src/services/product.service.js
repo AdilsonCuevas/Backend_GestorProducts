@@ -37,6 +37,10 @@ class ProductService {
         return await productRepository.findById(id);
     }
 
+    async findAll(){
+        return await productRepository.findAll();
+    }
+
     async delete(id) {
         return await productRepository.delete(id);
     }

@@ -9,7 +9,7 @@ class UserRepository {
     async findByEmail(email) {
         return await this.getRepository().findOne({
             where: {
-                email
+                email: email
             }
         });
     }
@@ -17,7 +17,7 @@ class UserRepository {
     async findById(id) {
         return await this.getRepository().findOne({
             where: {
-                id
+                id: Number(id)
             }
         });
     }

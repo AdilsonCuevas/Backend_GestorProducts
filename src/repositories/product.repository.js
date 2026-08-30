@@ -27,7 +27,18 @@ class ProductRepository {
     async findById(id) {
         return await this.getRepository().findOne({
             where: {
-                id
+                id: Number(id)
+            },
+            relations: {
+                category: true
+            }
+        });
+    }
+
+    async findAll(){
+        return await this.getRepository().find({
+            relations: {
+                category: true
             }
         });
     }
@@ -49,7 +60,7 @@ class ProductRepository {
     async findByCode(code) {
         return await this.getRepository().findOne({
             where: {
-                code
+                code: code
             }
         });
     }
