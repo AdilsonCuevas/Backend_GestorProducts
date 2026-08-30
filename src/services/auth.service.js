@@ -11,8 +11,9 @@ class AuthService {
         const existingUser = await userRepository.findByEmail(email);
 
         if (existingUser) {
-            const error = new Error('El correo electrónico ya está registrado');
-            error.statusCode = 409;
+            const error = new Error();
+            error.errors = 'El correo electrónico ya está registrado';
+            error.success = false;
             return error;
         }
 
@@ -36,8 +37,9 @@ class AuthService {
         const user = await userRepository.findByEmail(email);
 
         if (!user) {
-            const error = new Error('Credenciales inválidas');
-            error.statusCode = 401;
+            const error = new Error();
+            error.errors = 'Credenciales inválidas, correo incorrecto';
+            error.success = false;
             return error;
         }
 
@@ -47,8 +49,9 @@ class AuthService {
         );
 
         if (!passwordValid) {
-            const error = new Error('Credenciales inválidas');
-            error.statusCode = 401;
+            const error = new Error();
+            error.errors = 'Credenciales inválidas, contraseña incorrecta';
+            error.success = false;
             return error;
         }
 

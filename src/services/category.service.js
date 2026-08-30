@@ -6,8 +6,9 @@ class CategoryService {
         const existingProduct = await categoryRepository.findById(id);
 
         if (!existingProduct) {
-            const error = new Error('El producto no se encontro');
-            error.statusCode = 409;
+            const error = new Error();
+            error.errors = 'El producto no se encontro';
+            error.success = false;
             return error;
         }
 

@@ -7,16 +7,25 @@ class categoryController {
 
             const { id } = req.params;
 
-            const product = await categoryService.update(
+            const categ = await categoryService.update(
                 id,
                 req.body
             );
 
-            return res.status(200).json({
-                success: true,
-                message: 'Producto actualizado correctamente',
-                data: product
-            });
+            if (categ.some(catg => catg.success !== undefined)) {
+                return res.status(409).json({
+                    categ
+                });
+                
+            } else {
+                return res.status(200).json({
+                    success: true,
+                    message: 'Producto actualizado correctamente',
+                    data: categ
+                });
+            }
+
+            
 
         } catch (error) {
             next(error);
@@ -25,13 +34,20 @@ class categoryController {
 
     async create(req, res, next) {
         try {
-            const product = await categoryService.create(req.body);
+            const categor = await categoryService.create(req.body);
 
-            return res.status(200).json({
-                success: true,
-                message: 'Producto creado correctamente',
-                data: product
-            });
+            if (categor.success !== undefined) {
+                return res.status(409).json({
+                    success: categor.success,
+                    message: categor.errors
+                });
+            } else {
+                return res.status(200).json({
+                    success: true,
+                    message: 'Producto creado correctamente',
+                    data: categor
+                });
+            }
 
         } catch (error) {
             next(error);
@@ -66,7 +82,7 @@ class categoryController {
                 message: "producto eliminado",
             });
             } else {
-                return res.status(200).json({
+                return res.status(409).json({
                 success: false,
                 message: "producto no encontrado",
             });

@@ -12,11 +12,20 @@ class productController{
                 req.body
             );
 
-            return res.status(200).json({
-                success: true,
-                message: 'Producto actualizado correctamente',
-                data: product
-            });
+            if (product.success !== undefined) {
+                return res.status(401).json({
+                    success: product.success,
+                    message: product.errors
+                });
+            } else {
+                return res.status(200).json({
+                    success: true,
+                    message: 'Producto actualizado correctamente',
+                    data: product
+                });
+            }
+
+            
 
         } catch (error) {
             next(error);

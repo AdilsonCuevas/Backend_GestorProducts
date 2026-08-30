@@ -6,8 +6,9 @@ class ProductService {
         const existingProduct = await productRepository.findById(id);
 
         if (!existingProduct) {
-            const error = new Error('El producto no se encontro');
-            error.statusCode = 409;
+            const error = new Error();
+            error.errors = 'El producto no se encontro';
+            error.success = false;
             return error;
         }
 
@@ -21,8 +22,9 @@ class ProductService {
         const existingProduct = await productRepository.findByCode(code);
 
         if (existingProduct) {
-            const error = new Error('El producto ya esta registrado');
-            error.statusCode = 409;
+            const error = new Error();
+            error.errors = 'El producto ya esta registrado';
+            error.success = false;
             return error;
         }
 

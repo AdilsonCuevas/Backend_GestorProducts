@@ -6,11 +6,19 @@ class authController {
 
             const user = await authService.register(req.body);
 
-            return res.status(201).json({
-                success: true,
-                message: 'Usuario registrado correctamente',
-                data: user
-            });
+            if (user.success !== undefined) {
+                return res.status(401).json({
+                    success: user.success,
+                    message: user.errors
+                });
+            } else {
+                return res.status(201).json({
+                    success: true,
+                    message: 'Usuario registrado correctamente',
+                    data: user
+                });
+            }
+
         } catch (error) {
             next(error);
         }
@@ -25,11 +33,20 @@ class authController {
                 password
             );
 
-            return res.status(200).json({
-                success: true,
-                message: 'Login correcto',
-                data: result
-            });
+            if (result.success !== undefined) {
+                return res.status(401).json({
+                    success: result.success,
+                    message: result.errors
+                });
+            } else {
+                return res.status(200).json({
+                    success: true,
+                    message: 'Login correcto',
+                    data: result
+                });
+            }
+
+            
         } catch (error) {
             next(error);
         }
