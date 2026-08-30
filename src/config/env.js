@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const env = {
-    port: Number(process.env.PORT) || 3000;
+    port: Number(process.env.PORT) || 3000,
 
     database: {
         host: process.env.DB_HOST || 'localhost',
@@ -20,7 +20,7 @@ const env = {
 };
 
 if (!env.jwt.secret) {
-    throw new Error('JWT_SECRET no está configurado');
+    throw new AppError('JWT_SECRET no está configurado', 404);
 }
 
 module.exports = env;

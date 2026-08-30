@@ -1,13 +1,12 @@
 const AppDataSource = require('../config/database');
 const Category = require('../entities/Category');
 
-class categoryRepository {
+class CategoryRepository {
     getRepository() {
         return AppDataSource.getRepository(Category);
     }
 
     async update(id, categoryData) {
-
         const repository = this.getRepository();
 
         await repository.update(id, categoryData);
@@ -16,18 +15,17 @@ class categoryRepository {
     }
 
     async create(categoryData) {
-
+    
         const repository = this.getRepository();
+        const prod = repository.create(categoryData);
 
-        const produc = repository.create(categoryData);
-
-        return await repository.save(produc);
+        return await repository.save(prod);
     }
 
     async findById(id) {
         return await this.getRepository().findOne({
             where: {
-                id
+                id: Number(id)
             }
         });
     }
@@ -47,3 +45,5 @@ class categoryRepository {
     }
 
 }
+
+module.exports = new CategoryRepository();

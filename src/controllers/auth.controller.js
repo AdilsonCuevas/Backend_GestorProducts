@@ -3,9 +3,8 @@ const authService = require('../services/auth.service');
 class authController {
     async register(req, res, next) {
         try {
-            const { name, email, password } = req.body;
 
-            const user = await authService.register({ name, email, password});
+            const user = await authService.register(req.body);
 
             return res.status(201).json({
                 success: true,
@@ -36,3 +35,5 @@ class authController {
         }
     }
 }
+
+module.exports = new authController();

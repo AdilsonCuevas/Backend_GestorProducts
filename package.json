@@ -2,7 +2,7 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "Gestion de productos y visualizacion Vyrtium",
-  "type": "module",
+  "type": "commonjs",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",

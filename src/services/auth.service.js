@@ -4,22 +4,22 @@ const jwt = require('jsonwebtoken');
 const userRepository = require('../repositories/user.repository');
 const env = require('../config/env');
 
-class authService {
-    async register({ name, email, password }) {
+class AuthService {
+    async register( dataRegister ) {
+        const {email, password} = dataRegister;
 
         const existingUser = await userRepository.findByEmail(email);
 
         if (existingUser) {
             const error = new Error('El correo electrónico ya está registrado');
             error.statusCode = 409;
-            throw error;
+            return error;
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const user = await userRepository.create({
-            name,
-            email,
+            ...dataRegister,
             password: hashedPassword
         });
 
@@ -38,7 +38,7 @@ class authService {
         if (!user) {
             const error = new Error('Credenciales inválidas');
             error.statusCode = 401;
-            throw error;
+            return error;
         }
 
         const passwordValid = await bcrypt.compare(
@@ -49,7 +49,7 @@ class authService {
         if (!passwordValid) {
             const error = new Error('Credenciales inválidas');
             error.statusCode = 401;
-            throw error;
+            return error;
         }
 
         const token = jwt.sign(

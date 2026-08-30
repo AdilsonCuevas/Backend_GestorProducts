@@ -1,7 +1,7 @@
 const AppDataSource = require('../config/database');
 const Products = require('../entities/Product');
 
-class productRepository {
+class ProductRepository {
     getRepository() {
         return AppDataSource.getRepository(Products);
     }
@@ -16,7 +16,7 @@ class productRepository {
     }
 
     async create(productData) {
-
+    
         const repository = this.getRepository();
 
         const produc = repository.create(productData);
@@ -53,5 +53,6 @@ class productRepository {
             }
         });
     }
-
 }
+
+module.exports = new ProductRepository();

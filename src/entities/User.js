@@ -12,12 +12,12 @@ const User = new EntitySchema({
             generated: true
         },
 
-        LastName: {
+        lastName: {
             type: 'varchar',
             length: 100
         },
 
-        FirstName: {
+        firstName: {
             type: 'varchar',
             length: 100
         },
@@ -29,14 +29,14 @@ const User = new EntitySchema({
         },
 
         phone: {
-            type: 'int',
-            length: 50,
+            type: 'varchar',
+            length: 20,
             unique: true
         },
 
         nit: {
-            type: 'int',
-            length: 100,
+            type: 'varchar',
+            length: 50,
             unique: true
         },
 

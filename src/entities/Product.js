@@ -20,17 +20,18 @@ const Product = new EntitySchema({
             nullable: true
         },
         code: {
-            type: 'int',
+            type: 'varchar',
             length: 50,
             unique: true
         },
         stock: {
             type: 'int',
-            length: 50,
+            default: 0,
         },
         price: {
             type: 'decimal',
-            length: 50,
+            precision: 10,
+            scale: 2
         },
         isActive: {
             type: 'boolean',
@@ -44,9 +45,9 @@ const Product = new EntitySchema({
         updatedAt: {
             type: 'timestamp',
             updateDate: true
-        }
-
-        relations: {
+        },
+    }, 
+    relations: {
             category: {
                 type: 'many-to-one',
                 target: 'Category',
@@ -57,7 +58,6 @@ const Product = new EntitySchema({
                 onDelete: 'RESTRICT'
             }
         }
-    }
 
 });
 

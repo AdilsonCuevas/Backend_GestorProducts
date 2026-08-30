@@ -1,8 +1,8 @@
-import express from 'express';
-import cors from 'cors';
+const express = require('express');
+const cors = require('cors');
 
 const authRoutes = require('./routes/auth.routes');
-const productsRoutes = require('./routes/products.routes');
+//const productsRoutes = require('./routes/products.routes');
 const productRoutes = require('./routes/product.routes');
 const categoryRoutes = require('./routes/category.routes');
 
@@ -27,7 +27,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/auth/producto', productRoutes);
 app.use('/api/auth/categorias', categoryRoutes);
-app.use('/api/public', productsRoutes);
+//app.use('/api/public', productsRoutes);
 
 //control de errores
 app.use(errorMiddleware);
@@ -40,4 +40,4 @@ app.use((req, res) => {
     });
 });
 
-export default app;
+module.exports = app;

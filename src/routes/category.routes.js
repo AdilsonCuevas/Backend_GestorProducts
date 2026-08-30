@@ -1,6 +1,6 @@
 const express = require('express');
 
-const categoryController = requiere('../controllers/category.controller');
+const categoryController = require('../controllers/category.controller');
 const authMiddleware = require('../middlewares/auth.middleware');
 
 const router = express.Router();

@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
 
-const const authMiddleware = (req, res, next) => {
+const authMiddleware = (req, res, next) => {
     try {
         const authorization = req.headers.authorization;
 
