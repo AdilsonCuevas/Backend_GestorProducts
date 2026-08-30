@@ -46,4 +46,12 @@ class productRepository {
         return true;
     }
 
+    async findByCode(code) {
+        return await this.getRepository().findOne({
+            where: {
+                code
+            }
+        });
+    }
+
 }

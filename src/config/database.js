@@ -13,7 +13,9 @@ const AppDataSource = new DataSource({
     database: env.database.database,
 
     entities: [
-        require('../entities/User')
+        require('../entities/User'),
+        require('../entities/Product'),
+        require('../entities/Category'),
     ],
 
     synchronize: env.nodeEnv === 'development',

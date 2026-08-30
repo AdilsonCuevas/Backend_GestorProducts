@@ -31,12 +31,10 @@ class productService {
     }
 
     async findOne(id) {
-        const product = await productRepository.findById({id});
-        return product;
+        return await productRepository.findById({id});
     }
 
     async delete(id) {
-        const product = await productRepository.delete({id});
-        return product;
+        return await productRepository.delete({id});
     }
 }
