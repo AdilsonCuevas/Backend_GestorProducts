@@ -12,7 +12,14 @@ class ProductService {
             return error;
         }
 
-        const product = await productRepository.update(id, data);
+        const productData = {
+            ...data,
+            category: {
+                id: Number(data.category_id)
+            }
+        };
+        delete productData.category_id;
+        const product = await productRepository.update(id, productData);
 
         return product;
     }
@@ -28,17 +35,32 @@ class ProductService {
             return error;
         }
 
-        const product = await productRepository.create(data);
+        const productData = {
+            ...data,
+            category: {
+                id: Number(data.category_id)
+            }
+        };
+        delete productData.category_id;
+
+        const product = await productRepository.create(productData);
 
         return product;
     }
 
     async findOne(id) {
+        
         return await productRepository.findById(id);
     }
 
     async findAll(){
-        return await productRepository.findAll();
+        const producs = await productRepository.findAll();
+        producs.forEach((product) => {
+            product.category_id = product.category.id;
+            delete product.category;
+        });
+
+        return producs;
     }
 
     async delete(id) {
