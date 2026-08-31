@@ -29,4 +29,10 @@ router.get(
     categoryController.findOne
 );
 
+router.get(
+    '/',
+    authMiddleware,
+    categoryController.finAll
+);
+
 module.exports = router;

@@ -28,6 +28,10 @@ class CategoryService {
     async delete(id) {
         return await categoryRepository.delete(id);
     }
+
+    async findAll(){
+        return await categoryRepository.findAll();
+    }
 }
 
 module.exports = new CategoryService();

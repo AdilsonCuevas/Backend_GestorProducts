@@ -12,9 +12,10 @@ class categoryController {
                 req.body
             );
 
-            if (categ.some(catg => catg.success !== undefined)) {
+            if (categ.success !== undefined) {
                 return res.status(409).json({
-                    categ
+                    success: categ.success,
+                    message: categ.errors
                 });
                 
             } else {
@@ -87,6 +88,21 @@ class categoryController {
                 message: "producto no encontrado",
             });
             }
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async finAll(req, res, next) {
+        try {
+
+            const category = await categoryService.findAll();
+
+            return res.status(200).json({
+                success: true,
+                message: category
+            });
 
         } catch (error) {
             next(error);

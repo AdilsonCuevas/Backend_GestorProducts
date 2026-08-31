@@ -44,6 +44,10 @@ class CategoryRepository {
         return true;
     }
 
+    async findAll(){
+        return await this.getRepository().find();
+    }
+
 }
 
 module.exports = new CategoryRepository();
